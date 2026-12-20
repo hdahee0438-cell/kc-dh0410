@@ -425,6 +425,17 @@
     position:relative; background:#F7CFD8; overflow:hidden;
   }
   .cal-svg{display:block; width:100%; height:auto}
+  /* 달력 아래 D-Day 한 줄 */
+  .cal-dday{
+    background:#F7CFD8; text-align:center;
+    padding:2px 24px 36px;
+  }
+  .cal-dday p{
+    margin:0;
+    font-family:'Eulyoo1945', var(--hand); font-weight:400;
+    font-size:clamp(15px, 4vw, 17px); line-height:1.6;
+    letter-spacing:.02em; color:#6b575d;
+  }
 
   /* ───────── 한마디 방명록 ───────── */
   .guestbook{background:#FBF5F0; padding:46px 20px 50px; text-align:center}
@@ -896,6 +907,11 @@
   </svg>
 </section>
 
+  <!-- ══════ 달력 아래 D-Day 한 줄 ══════ -->
+  <section class="cal-dday reveal" aria-label="결혼식까지 남은 날">
+    <p id="calDday">두 사람의 시작까지 D-111</p>
+  </section>
+
   <!-- ══════ 한마디 방명록 ══════ -->
   <section class="guestbook reveal" id="guestbook">
     <span class="pill-h pink">한마디 방명록</span>
@@ -1035,10 +1051,12 @@ var GUESTBOOK_ENDPOINT = "";
     return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
   }
   function paintDday() {
-    var el = document.getElementById('dday');
-    if (!el) return;
     var diff = Math.round((target - kstToday()) / 86400000);
-    el.textContent = diff > 0 ? 'D-' + diff : (diff === 0 ? 'D-DAY' : 'D+' + (-diff));
+    var el = document.getElementById('dday');
+    if (el) el.textContent = diff > 0 ? 'D-' + diff : (diff === 0 ? 'D-DAY' : 'D+' + (-diff));
+    var cal = document.getElementById('calDday');
+    if (cal) cal.textContent = diff > 0 ? '두 사람의 시작까지 D-' + diff
+      : (diff === 0 ? '두 사람의 시작 D-DAY' : '부부가 된 지 D+' + (-diff));
   }
   paintDday();
   setInterval(paintDday, 60000);
