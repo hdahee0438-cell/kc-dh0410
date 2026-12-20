@@ -42,7 +42,14 @@
     font-weight:400; font-style:normal; font-display:block;
   }
 
-  /* 초대의 글 글꼴 — 온글잎 박다현체 (CDN) */
+  /* 초대의 글 글꼴 — 히조이 HEEJOY 400 (OFL, CDN) */
+  @font-face{
+    font-family:"HEEJOY";
+    src:url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Regular.woff2") format("woff2");
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+
+  /* 드리는 말씀 메모지 글꼴 — 온글잎 박다현체 (CDN) */
   @font-face{
     font-family:'Ownglyph_ParkDaHyun';
     src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
@@ -249,7 +256,7 @@
   }
   .paper p:last-of-type{margin-bottom:0}
 
-  /* 초대의 글 — 온글잎 박다현체 실제 텍스트 */
+  /* 초대의 글 — 히조이 HEEJOY 400 실제 텍스트 */
   .greeting{
     position:relative; z-index:2;
     padding:6px 2px 10px;
@@ -257,7 +264,7 @@
   }
   .greeting p{
     margin:0 0 17px;
-    font-family:'Ownglyph_ParkDaHyun', var(--hand);
+    font-family:"HEEJOY", var(--hand);
     font-weight:400;
     font-size:clamp(15px, 4.3vw, 18.5px);
     line-height:1.95;
@@ -324,7 +331,7 @@
     padding:44px 0 46px; overflow:hidden; text-align:center;
   }
   .reason .lead{
-    margin:0; font-family:var(--hand); font-size:22px; color:#43262d;
+    margin:0; font-family:'Ownglyph_ParkDaHyun', var(--hand); font-size:24px; color:#43262d;
     letter-spacing:.02em;
   }
   .reason .lead-sub{
@@ -353,7 +360,7 @@
   }
   .note p{
     margin:0 0 17px;
-    font-family:var(--hand); font-size:14px; line-height:1.95;
+    font-family:'Ownglyph_ParkDaHyun', var(--hand); font-size:16px; line-height:1.9;
     color:#262626; letter-spacing:0;
   }
   .note p:last-child{margin-bottom:0}
@@ -372,8 +379,8 @@
     border-left:1px dashed rgba(0,0,0,.06); border-right:1px dashed rgba(0,0,0,.06);
   }
   .reason .pull{
-    display:block; margin:26px auto 0; width:calc(100% - 60px);
-    font-family:var(--hand); font-size:17.5px; line-height:1.7;
+    display:block; margin:26px auto 0; width:calc(100% - 50px);
+    font-family:'Ownglyph_ParkDaHyun', var(--hand); font-size:19.5px; line-height:1.65;
     color:#4a2b33;
   }
 
