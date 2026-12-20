@@ -115,19 +115,22 @@
   /* ───────── 2. ENVELOPE + GREETING ───────── */
   .env-sec{padding:30px 0 56px}
   .env{position:relative; width:70%; margin:0 auto; aspect-ratio:400 / 443}
-  .env-svg{position:absolute; inset:0; width:100%; height:100%; display:block; z-index:1}
+  .env-layer{position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none}
+  .env-back{z-index:1; filter:drop-shadow(0 18px 22px rgba(0,0,0,.5))}
+  .env-front{z-index:3; filter:drop-shadow(0 -1.6px 2.2px rgba(26,18,64,.42)) drop-shadow(0 7px 9px rgba(5,3,16,.55))}
   .strip{
-    position:absolute; left:50%; bottom:36.1%; transform:translateX(-50%);
-    width:30%; z-index:3; display:flex; flex-direction:column; gap:0;
+    position:absolute; left:50%; bottom:28.6%; transform:translateX(-50%);
+    width:30%; z-index:2; display:flex; flex-direction:column; gap:0;
   }
   .strip figure{
-    margin:0; background:#fff; padding:5px 5px 6px;
-    box-shadow:0 5px 14px rgba(24,18,48,.30);
+    margin:0; background:#fff; padding:3px 3px 4px;
+    box-shadow:0 8px 18px rgba(20,14,44,.35);
   }
-  .strip img{display:block; width:100%; aspect-ratio:5 / 6; object-fit:cover; object-position:50% 30%; border:2px solid #17161a}
-  .eh{position:absolute; width:38px; height:34px; display:grid; place-items:center; z-index:4}
+  .strip figure + figure{padding-top:0}
+  .strip img{display:block; width:100%; aspect-ratio:5 / 6; object-fit:cover; object-position:50% 30%; border:1.5px solid #17161a}
+  .eh{position:absolute; width:26px; height:24px; display:grid; place-items:center; z-index:4}
   .eh svg{position:absolute; inset:0; width:100%; height:100%}
-  .eh b{position:relative; font-family:"Playfair Display", Georgia, serif; font-weight:800; font-size:15px; margin-top:2px; line-height:1}
+  .eh b{position:relative; font-family:"Playfair Display", Georgia, serif; font-weight:800; font-size:10.5px; margin-top:1.5px; line-height:1}
   .eh.butter{color:var(--butter)}
   .eh.butter b{color:#443a1e}
   .eh.lav{color:var(--lav-2)}
@@ -146,13 +149,31 @@
   .childhood{padding:56px 0 60px; display:flex; flex-direction:column; gap:56px}
   .pblock{position:relative}
   .polaroid{
+    position:relative;
     margin:0; background:#fff; padding:12px 36px 44px;
     width:80%;
     box-shadow:0 16px 34px rgba(0,0,0,.45);
   }
   .pblock.a .polaroid{margin-left:6%}
   .pblock.b .polaroid{margin-left:auto; margin-right:6%}
-  .polaroid img{display:block; width:100%; aspect-ratio:1 / 1; object-fit:cover}
+  .polaroid .ph{
+    display:flex; align-items:center; justify-content:center;
+    width:100%; aspect-ratio:1 / 1;
+    background-color:#CBC4EA;
+    background-image:url(img/grain.png); background-size:150px 150px;
+    background-blend-mode:multiply;
+    box-shadow:inset 0 0 0 1px rgba(108,96,180,.28);
+  }
+  .polaroid .ph span{
+    font-family:"HEEJOY", "Noto Sans KR", sans-serif; font-weight:400;
+    font-size:20px; letter-spacing:.07em; color:#42367F; opacity:.92;
+  }
+  .polaroid .sticker{
+    position:absolute; z-index:3; height:178px; width:auto; display:block;
+    pointer-events:none; filter:drop-shadow(0 8px 12px rgba(0,0,0,.38));
+  }
+  .pblock.a .sticker{right:-28px; bottom:-16px; transform:rotate(4deg)}
+  .pblock.b .sticker{left:-28px; bottom:-16px; transform:rotate(-4deg)}
   .say{position:relative; width:80%; margin:26px auto 0}
   .pblock.a .say{margin-left:5%}
   .pblock.b .say{margin-right:5%}
@@ -330,7 +351,20 @@
   /* ───────── 7. GALLERY ───────── */
   .gallery{display:grid; grid-template-columns:repeat(3, 1fr); gap:2px; background:var(--bg)}
   .gallery img{display:block; width:100%; aspect-ratio:1 / 1; object-fit:cover}
-  .gallery img:nth-child(1), .gallery img:nth-child(3), .gallery img:nth-child(5){filter:grayscale(1) contrast(1.05)}
+  .gallery img:nth-child(odd){filter:grayscale(1) contrast(1.05)}
+  .gallery img{cursor:zoom-in}
+  .lightbox{
+    position:fixed; inset:0; z-index:300; display:none;
+    align-items:center; justify-content:center; padding:18px;
+    background:rgba(12,10,18,.93); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  }
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:100%; max-height:100%; width:auto; height:auto; border-radius:4px; box-shadow:0 20px 50px rgba(0,0,0,.65)}
+  .lightbox .lb-x{
+    position:absolute; top:14px; right:14px; width:40px; height:40px;
+    border:0; border-radius:50%; background:rgba(255,255,255,.16); color:#fff;
+    font-size:20px; line-height:1; cursor:pointer;
+  }
 
   /* ───────── 8. 오시는 길 / 9. 가이드 ───────── */
   .info-sec{padding:62px 26px 20px; text-align:left}
@@ -398,81 +432,177 @@
 
   <!-- ══════ 2. 라벤더 봉투 + 초대글 ══════ -->
   <section class="env-sec reveal">
-    <div class="env" aria-label="라벤더 봉투에서 흑백 사진 두 컷이 올라오는 일러스트">
-      <svg class="env-svg" viewBox="0 0 400 443" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-              <defs>
-                <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#E7E2F8"/><stop offset="1" stop-color="#DCD7F3"/>
-                </linearGradient>
-                <linearGradient id="envBody" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#DFDAF4"/><stop offset="1" stop-color="#D3CDEE"/>
-                </linearGradient>
-                <linearGradient id="envWing" x1="0" y1="0" x2="0.3" y2="1">
-                  <stop offset="0" stop-color="#D7D1F1"/><stop offset="1" stop-color="#CBC5EA"/>
-                </linearGradient>
-                <linearGradient id="envCover" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#DFDAF4"/><stop offset="1" stop-color="#D2CCEE"/>
-                </linearGradient>
-                <clipPath id="envClip"><rect x="30" y="190" width="340" height="250" rx="7"/></clipPath>
-                <filter id="envBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
-                <pattern id="grainEnv" patternUnits="userSpaceOnUse" width="200" height="200">
-                  <image href="img/grain.png" xlink:href="img/grain.png" width="200" height="200" preserveAspectRatio="none"/>
-                </pattern>
-              </defs>
-      
-              <!-- 뒷면: 열린 삼각 뚜껑 + 몸통을 하나의 매끈한 실루엣으로 -->
-              <path d="M200 1 L366 185 Q370 189 370 194 L370 433 Q370 440 363 440 L37 440 Q30 440 30 433 L30 194 Q30 189 34 185 Z" fill="url(#envBody)"/>
-              <path d="M200 1 L366 185 Q370 189 370 194 L30 194 Q30 189 34 185 Z" fill="url(#envFlap)"/>
-      
-              <!-- 앞면 접힌 날개 3장 (몸통 라운드 사각형 안으로 100% 클리핑) -->
-              <g clip-path="url(#envClip)">
-                <path d="M30 228 L200 283 L30 440 Z" fill="url(#envWing)"/>
-                <path d="M370 228 L200 283 L370 440 Z" fill="url(#envWing)"/>
-                <!-- 부드러운 접힘 그림자 -->
-                <g fill="none" stroke="#8D81C8" stroke-width="5" opacity=".16" filter="url(#envBlur)">
-                  <path d="M30 228 L200 283 M370 228 L200 283"/>
-                  <path d="M30 440 L200 283 L370 440"/>
-                </g>
-                <!-- 아래쪽 삼각 덮개 -->
-                <path d="M30 440 L200 283 L370 440 Z" fill="url(#envCover)"/>
-                <path d="M30 440 L200 283 L370 440 Z" fill="#FFFFFF" opacity=".10"/>
-                <!-- 접힘선 -->
-                <g fill="none" stroke="#B2A9DD" stroke-width="1.1" stroke-linecap="round" opacity=".85">
-                  <path d="M30 228 L200 283 M370 228 L200 283"/>
-                  <path d="M30 440 L200 283 L370 440"/>
-                </g>
-                <!-- 하이라이트 -->
-                <g fill="none" stroke="#FFFFFF" stroke-width=".7" stroke-linecap="round" opacity=".55">
-                  <path d="M31 230 L200 285 M369 230 L200 285"/>
-                </g>
-              </g>
-      
-              <!-- 코튼 종이 그레인 -->
-              <path d="M200 1 L366 185 Q370 189 370 194 L370 433 Q370 440 363 440 L37 440 Q30 440 30 433 L30 194 Q30 189 34 185 Z" fill="url(#grainEnv)" opacity=".5" style="mix-blend-mode:multiply"/>
-            </svg>
+    <div class="env" aria-label="연보라 편지 봉투 안에 흑백 인생네컷 두 컷이 쏙 들어가 있는 일러스트">
+      <!-- Layer 1 (z-index 1) · 봉투 뒷면: 열린 삼각 뚜껑 + 좌우 안쪽 V자 접힘 그림자 + 연보라 코튼 종이 -->
+      <svg class="env-layer env-back" viewBox="0 0 400 443" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <defs>
+          <linearGradient id="envBackG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E7E2FA"/><stop offset=".40" stop-color="#DDD7F5"/>
+            <stop offset=".48" stop-color="#D5CFEF"/><stop offset="1" stop-color="#CBC5E8"/>
+          </linearGradient>
+          <linearGradient id="envFlapG" x1=".15" y1="0" x2=".35" y2="1">
+            <stop offset="0" stop-color="#F1EDFC"/><stop offset=".65" stop-color="#E5E0F8"/><stop offset="1" stop-color="#DBD5F4"/>
+          </linearGradient>
+          <linearGradient id="envCreaseShadow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#564A9A" stop-opacity=".34"/>
+            <stop offset="1" stop-color="#564A9A" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="envSoftLight" cx=".3" cy=".16" r=".8">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".32"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="grainEnv" patternUnits="userSpaceOnUse" width="200" height="200">
+            <image href="img/grain.png" xlink:href="img/grain.png" width="200" height="200" preserveAspectRatio="none"/>
+          </pattern>
+          <clipPath id="envBackClip">
+            <path d="M200 1 L368 183 L370 190 L370 433 Q370 440 363 440 L37 440 Q30 440 30 433 L30 190 L32 183 Z"/>
+          </clipPath>
+          <filter id="envBlur6" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="envBlur2" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2"/></filter>
+        </defs>
 
-      <!-- [사진 교체] 봉투 속 흑백 사진 스트립: img/strip_1.jpg · img/strip_2.jpg -->
+        <!-- 뒷면 실루엣: 열린 삼각 뚜껑 + 몸통 -->
+        <path d="M200 1 L368 183 L370 190 L370 433 Q370 440 363 440 L37 440 Q30 440 30 433 L30 190 L32 183 Z" fill="url(#envBackG)"/>
+        <!-- 열린 뚜껑 안쪽(밝은 면) -->
+        <path d="M32 183 L200 1 L368 183 Z" fill="url(#envFlapG)"/>
+        <path d="M32 183 L200 1 L368 183" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".55"/>
+        <!-- 뚜껑 접힘선(가로) 아래로 스며드는 안쪽 그림자 -->
+        <rect x="30" y="213" width="340" height="86" fill="url(#envCreaseShadow)" opacity=".6"/>
+        <!-- 좌·우 안쪽 V자 어두운 접힘선 그림자 -->
+        <path d="M30 226 L125 284 L275 284 L370 226" fill="none" stroke="#584B9E" stroke-width="10" opacity=".24" filter="url(#envBlur6)" stroke-linejoin="round"/>
+        <path d="M30 226 L125 284 M370 226 L275 284" fill="none" stroke="#6A5EB0" stroke-width="2.4" opacity=".42" filter="url(#envBlur2)"/>
+        <!-- 가로 접힘선 -->
+        <path d="M30 211.8 L370 211.8" fill="none" stroke="#584B9E" stroke-width="5" opacity=".14" filter="url(#envBlur2)"/>
+        <path d="M30 213.5 L370 213.5" fill="none" stroke="#6E62AE" stroke-width="1.1" opacity=".5"/>
+        <path d="M30 215 L370 215" fill="none" stroke="#FFFFFF" stroke-width=".8" opacity=".6"/>
+        <!-- 종이 부드러운 하이라이트 -->
+        <g clip-path="url(#envBackClip)">
+          <rect x="30" y="1" width="340" height="439" fill="url(#envSoftLight)"/>
+          <rect x="30" y="213" width="340" height="90" fill="url(#envCreaseShadow)" opacity=".45"/>
+        </g>
+        <!-- 코튼 종이 그레인 -->
+        <path d="M200 1 L368 183 L370 190 L370 433 Q370 440 363 440 L37 440 Q30 440 30 433 L30 190 L32 183 Z" fill="url(#grainEnv)" opacity=".62" style="mix-blend-mode:multiply"/>
+        <!-- 종이 가장자리 두께 -->
+        <path d="M200 1 L368 183 L370 190 L370 433 Q370 440 363 440 L37 440 Q30 440 30 433 L30 190 L32 183 Z" fill="none" stroke="#B9B0E2" stroke-width="1.2" opacity=".6"/>
+      </svg>
+
+      <!-- Layer 2 (z-index 2) · 인생네컷 2컷 흑백 스트립: 하단 약 24px은 봉투 앞면 포켓 뒤로 쏙 들어감 -->
+      <!-- [사진 교체] img/strip_1.jpg · img/strip_2.jpg -->
       <div class="strip">
         <figure><img src="img/strip_1.jpg" alt="경철과 다희 흑백 사진 1"></figure>
         <figure><img src="img/strip_2.jpg" alt="경철과 다희 흑백 사진 2"></figure>
       </div>
 
+      <!-- Layer 3 (z-index 3) · 봉투 앞면: 좌·우 날개 + 위가 평평하게 잘린 사다리꼴 하단 덮개 -->
+      <svg class="env-layer env-front" viewBox="0 0 400 443" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <defs>
+          <linearGradient id="envWingG" x1="0" y1="0" x2=".25" y2="1">
+            <stop offset="0" stop-color="#D8D2F2"/><stop offset="1" stop-color="#C6BFE6"/>
+          </linearGradient>
+          <linearGradient id="envCoverG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E8E3FA"/><stop offset=".5" stop-color="#DCD6F4"/><stop offset="1" stop-color="#D0CAEC"/>
+          </linearGradient>
+          <linearGradient id="envCoverSheen" x1="0" y1="0" x2=".8" y2="1">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".4"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="envPocketClip">
+            <path d="M30 226 L125 284 L275 284 L370 226 L370 433 Q370 440 363 440 L37 440 Q30 440 30 433 Z"/>
+          </clipPath>
+          <pattern id="grainEnv2" patternUnits="userSpaceOnUse" width="200" height="200">
+            <image href="img/grain.png" xlink:href="img/grain.png" width="200" height="200" preserveAspectRatio="none"/>
+          </pattern>
+          <filter id="envBlur4" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="4"/></filter>
+          <filter id="envBlur1" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="1"/></filter>
+        </defs>
 
-      <span class="eh butter" style="left:-36px; top:46%; transform:rotate(-10deg)">
+        <g clip-path="url(#envPocketClip)">
+          <!-- 좌·우 날개 -->
+          <rect x="30" y="220" width="340" height="222" fill="url(#envWingG)"/>
+          <!-- 날개 위로 드리우는 덮개 가장자리 그림자 -->
+          <path d="M125 284 L30 434 M275 284 L370 434" fill="none" stroke="#574A9E" stroke-width="8" opacity=".3" filter="url(#envBlur4)"/>
+          <!-- 사다리꼴 하단 덮개(위가 평평하게 잘린) -->
+          <path d="M125 284 L275 284 L378 446 L22 446 Z" fill="url(#envCoverG)"/>
+          <path d="M125 284 L275 284 L378 446 L22 446 Z" fill="url(#envCoverSheen)"/>
+          <!-- 종이 두께 하이라이트(1px 밝은 선) -->
+          <path d="M125 285 L275 285" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".9"/>
+          <path d="M22 446 L125 284 L275 284 L378 446" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".8" stroke-linejoin="round"/>
+          <!-- 접힘선 -->
+          <g fill="none" stroke="#897DCA" stroke-linecap="round" opacity=".72">
+            <path d="M30 226 L125 284 M370 226 L275 284" stroke-width="1.05"/>
+            <path d="M125 284 L30 434 M275 284 L370 434" stroke-width="1"/>
+          </g>
+          <!-- 덮개 안쪽 어두운 접힘 그림자 -->
+          <path d="M129 289 L35 436 M271 289 L365 436" fill="none" stroke="#695CB0" stroke-width="3.2" opacity=".17" filter="url(#envBlur1)"/>
+          <!-- 코튼 종이 그레인 -->
+          <rect x="30" y="220" width="340" height="222" fill="url(#grainEnv2)" opacity=".55" style="mix-blend-mode:multiply"/>
+        </g>
+        <!-- 앞면 윗선 종이 두께 -->
+        <path d="M30 226 L125 284 L275 284 L370 226" fill="none" stroke="#FFFFFF" stroke-width=".9" opacity=".5"/>
+      </svg>
+
+      <!-- Layer 4 · 흩날리는 하트 이니셜: 왼쪽 버터 GYEONGCHEOL(11) · 오른쪽 라벤더 DAHEE(5) -->
+      <span class="eh butter" style="left:-14.4%; top:22.0%; transform:translate(-50%,-50%) rotate(-11deg)">
         <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
-        <b>K</b>
+        <b>G</b>
       </span>
-      <span class="eh butter" style="left:-6px; top:60%; transform:rotate(8deg)">
+      <span class="eh butter" style="left:-6%; top:29.2%; transform:translate(-50%,-50%) rotate(8deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>Y</b>
+      </span>
+      <span class="eh butter" style="left:-14.4%; top:36.4%; transform:translate(-50%,-50%) rotate(-7deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>E</b>
+      </span>
+      <span class="eh butter" style="left:-6%; top:43.6%; transform:translate(-50%,-50%) rotate(10deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>O</b>
+      </span>
+      <span class="eh butter" style="left:-14.4%; top:50.8%; transform:translate(-50%,-50%) rotate(-9deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>N</b>
+      </span>
+      <span class="eh butter" style="left:-6%; top:58.0%; transform:translate(-50%,-50%) rotate(7deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>G</b>
+      </span>
+      <span class="eh butter" style="left:-14.4%; top:66.6%; transform:translate(-50%,-50%) rotate(-12deg)">
         <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
         <b>C</b>
       </span>
-      <span class="eh lav" style="right:-36px; top:47%; transform:rotate(9deg)">
+      <span class="eh butter" style="left:-6%; top:73.8%; transform:translate(-50%,-50%) rotate(9deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>H</b>
+      </span>
+      <span class="eh butter" style="left:-14.4%; top:81.0%; transform:translate(-50%,-50%) rotate(-6deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>E</b>
+      </span>
+      <span class="eh butter" style="left:-6%; top:88.2%; transform:translate(-50%,-50%) rotate(11deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>O</b>
+      </span>
+      <span class="eh butter" style="left:-14.4%; top:95.4%; transform:translate(-50%,-50%) rotate(-8deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>L</b>
+      </span>
+      <span class="eh lav" style="left:92.7%; top:69.7%; transform:translate(-50%,-50%) rotate(-9deg)">
         <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
         <b>D</b>
       </span>
-      <span class="eh lav" style="right:-6px; top:61%; transform:rotate(-7deg)">
+      <span class="eh lav" style="left:103.0%; top:76.9%; transform:translate(-50%,-50%) rotate(7deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>A</b>
+      </span>
+      <span class="eh lav" style="left:92.7%; top:88.0%; transform:translate(-50%,-50%) rotate(-5deg)">
         <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
         <b>H</b>
+      </span>
+      <span class="eh lav" style="left:104.3%; top:88.6%; transform:translate(-50%,-50%) rotate(5deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>E</b>
+      </span>
+      <span class="eh lav" style="left:114.4%; top:87.7%; transform:translate(-50%,-50%) rotate(3deg)">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33.4C9.4 25.6 3 19.6 3 13.1 3 8.1 6.7 4.4 11.5 4.4c3.3 0 6.2 1.8 8.5 5 2.3-3.2 5.2-5 8.5-5C33.3 4.4 37 8.1 37 13.1c0 6.5-6.4 12.5-17 20.3Z" fill="currentColor"/></svg>
+        <b>E</b>
       </span>
     </div>
 
@@ -488,7 +618,10 @@
   <!-- ══════ 3. 어린 시절 폴라로이드 + 라벤더 말풍선 ══════ -->
   <section class="childhood reveal">
     <div class="pblock a">
-      <figure class="polaroid"><img src="img/baby_groom.jpg" alt="신랑 김경철 아기 사진"></figure>
+      <figure class="polaroid">
+        <div class="ph" role="img" aria-label="어린 시절 사진 자리 — 이미지 넣을 예정"><span>이미지 넣을 예정</span></div>
+        <img class="sticker" src="img/sticker_groom.png" alt="신랑 김경철 아기 누끼 스티커">
+      </figure>
       <div class="say">
         <span class="tail" aria-hidden="true"></span>
         <div class="bubble">
@@ -499,7 +632,10 @@
     </div>
 
     <div class="pblock b">
-      <figure class="polaroid"><img src="img/baby_bride.jpg" alt="신부 황다희 아기 사진"></figure>
+      <figure class="polaroid">
+        <div class="ph" role="img" aria-label="어린 시절 사진 자리 — 이미지 넣을 예정"><span>이미지 넣을 예정</span></div>
+        <img class="sticker" src="img/sticker_bride.png" alt="신부 황다희 아기 누끼 스티커">
+      </figure>
       <div class="say">
         <span class="tail" aria-hidden="true"></span>
         <div class="bubble">
@@ -510,9 +646,9 @@
     </div>
   </section>
 
-  <!-- ══════ 4. TO. GROOM & TO. BRIDE 띠 + 사진 편지 ══════ -->
-  <div class="band" aria-label="TO. GROOM &amp; TO. BRIDE">
-    <span>TO.</span><span>GROOM</span><span>&amp;</span><span>TO.</span><span>BRIDE</span>
+  <!-- ══════ 4. TO. GYEONGCHEOL & TO. DAHEE 띠 + 사진 편지 ══════ -->
+  <div class="band" aria-label="TO. GYEONGCHEOL &amp; TO. DAHEE">
+    <span>TO.</span><span>GYEONGCHEOL</span><span>&amp;</span><span>TO.</span><span>DAHEE</span>
   </div>
 
   <!-- [사진 교체] 편지 배너 1 (흑백): img/banner_1.jpg  ·  포스트잇 문구는 그대로 교체 가능 -->
@@ -527,7 +663,7 @@
   </section>
 
   <div class="band" aria-hidden="true">
-    <span>TO.</span><span>GROOM</span><span>&amp;</span><span>TO.</span><span>BRIDE</span>
+    <span>TO.</span><span>GYEONGCHEOL</span><span>&amp;</span><span>TO.</span><span>DAHEE</span>
   </div>
 
   <!-- [사진 교체] 편지 배너 2 (컬러): img/banner_2.jpg -->
@@ -542,7 +678,7 @@
   </section>
 
   <div class="band" aria-hidden="true">
-    <span>TO.</span><span>GROOM</span><span>&amp;</span><span>TO.</span><span>BRIDE</span>
+    <span>TO.</span><span>GYEONGCHEOL</span><span>&amp;</span><span>TO.</span><span>DAHEE</span>
   </div>
 
   <!-- ══════ 5. SAVE THE DATE + 하트 달력 + 카운트다운 ══════ -->
@@ -713,7 +849,7 @@
   </section>
 
   <!-- ══════ 7. 3열 모자이크 갤러리 ══════ -->
-  <!-- [사진 교체] 3열 갤러리: img/gallery_1.jpg ~ gallery_6.jpg (흑백/컬러 믹스) -->
+  <!-- [사진 교체] 3열×4줄 갤러리: img/gallery_1.jpg ~ gallery_12.jpg (홀수=흑백 · 짝수=컬러 체커보드) -->
   <section class="gallery reveal" aria-label="경철과 다희 사진 모음">
     <img src="img/gallery_1.jpg" alt="경철과 다희 웨딩 사진 1">
     <img src="img/gallery_2.jpg" alt="경철과 다희 웨딩 사진 2">
@@ -721,6 +857,12 @@
     <img src="img/gallery_4.jpg" alt="경철과 다희 웨딩 사진 4">
     <img src="img/gallery_5.jpg" alt="경철과 다희 웨딩 사진 5">
     <img src="img/gallery_6.jpg" alt="경철과 다희 웨딩 사진 6">
+    <img src="img/gallery_7.jpg" alt="경철과 다희 웨딩 사진 7">
+    <img src="img/gallery_8.jpg" alt="경철과 다희 웨딩 사진 8">
+    <img src="img/gallery_9.jpg" alt="경철과 다희 웨딩 사진 9">
+    <img src="img/gallery_10.jpg" alt="경철과 다희 웨딩 사진 10">
+    <img src="img/gallery_11.jpg" alt="경철과 다희 웨딩 사진 11">
+    <img src="img/gallery_12.jpg" alt="경철과 다희 웨딩 사진 12">
   </section>
 
   <!-- ══════ 8. 오시는 길 ══════ -->
@@ -772,6 +914,12 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 갤러리 라이트박스: 사진을 탭하면 크게 보기 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="lb-x" type="button" id="lbClose" aria-label="닫기">✕</button>
+  <img id="lbImg" src="" alt="">
+</div>
 
 <script>
 (function () {
@@ -965,6 +1113,24 @@
       }).then(function (r) { if (!r.ok) throw new Error('bad'); done(); })
         .catch(function () { toast('등록하지 못했어요. 잠시 후 다시 시도해 주세요'); });
     });
+  }
+  /* ── 갤러리 라이트박스 ── */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbClose = document.getElementById('lbClose');
+  if (lb && lbImg) {
+    function closeLb() { lb.classList.remove('on'); lbImg.removeAttribute('src'); document.body.style.overflow = ''; }
+    document.querySelectorAll('.gallery img').forEach(function (im) {
+      im.addEventListener('click', function () {
+        lbImg.src = im.getAttribute('src');
+        lbImg.alt = im.alt;
+        lb.classList.add('on');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    lb.addEventListener('click', closeLb);
+    if (lbClose) lbClose.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('on')) closeLb(); });
   }
 })();
 </script>
