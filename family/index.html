@@ -93,32 +93,12 @@
   }
   .hrt{color:var(--lav); font-style:normal}
 
-  /* ───────── 1. HERO ───────── */
+  /* ───────── 1. HERO (v7 cutout outline) ───────── */
   .hero{position:relative; background:var(--bg)}
   .hero-photo{display:block; width:100%; aspect-ratio:4 / 5; object-fit:cover; object-position:50% 30%}
-  .hero-band{position:relative; margin-top:-46px; z-index:2}
-  .band-bg{position:relative; display:block; width:100%; height:auto; z-index:1}
-  .hero-band::after{
-    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
-    background:url(img/grain.png); background-size:150px 150px;
-    -webkit-mask-image:url(img/hero_band.png); mask-image:url(img/hero_band.png);
-    -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
-    mix-blend-mode:multiply; opacity:.55;
-  }
-  .hero-title{
-    position:absolute; left:0; right:0; top:14px; margin:0; z-index:3;
-    text-align:center;
-    font-family:"Playfair Display", Georgia, serif; font-weight:900;
-    font-size:clamp(44px, 13.3vw, 58px); line-height:.94; letter-spacing:-.012em;
-    color:#0d0c10;
-  }
-  .hero-names{
-    position:relative; z-index:2;
-    margin:16px 0 0; text-align:center;
-    font-family:"Playfair Display", Georgia, serif; font-weight:700;
-    font-size:17px; letter-spacing:.02em; color:var(--txt);
-  }
-  .hero-names .hrt{color:var(--lav); font-size:.95em; margin:0 2px}
+  .hero-band{position:relative; margin-top:-35px; z-index:2; line-height:0}
+  .hero-band .hb-svg{display:block; width:100%; height:auto}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
 
   /* ───────── 2. ENVELOPE + GREETING ───────── */
   .env-sec{padding:30px 0 56px}
@@ -202,7 +182,7 @@
   .band{
     position:relative; overflow:hidden;
     display:flex; justify-content:space-between; align-items:center;
-    height:64px; padding:0 15px;
+    height:42.7px; padding:0; /* v7: 라벨 제거 + 높이 1/3 축소 (64px → 42.7px) */
     background-color:#D2CCEF;
     background-image:
       linear-gradient(45deg, rgba(122,108,200,.28) 25%, transparent 25%, transparent 75%, rgba(122,108,200,.28) 75%),
@@ -454,10 +434,18 @@
   <section class="hero">
     <img class="hero-photo" src="img/hero.jpg" alt="경철과 다희 웨딩 사진">
     <div class="hero-band">
-      <img class="band-bg" src="img/hero_band.png" alt="" aria-hidden="true">
-      <h1 class="hero-title">We're getting<br>married</h1>
+      <h1 class="sr-only">We're getting married</h1>
+      <svg class="hb-svg" viewBox="0 0 430 93.85" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <defs>
+          <pattern id="hbTex" patternUnits="userSpaceOnUse" x="0" y="0" width="430" height="93.85">
+            <image href="img/hero_band_v7_en.png" xlink:href="img/hero_band_v7_en.png" x="0" y="0" width="430" height="93.85" preserveAspectRatio="none"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="32.99" width="430" height="60.86" fill="url(#hbTex)"/>
+        <text x="215" y="45.73" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="49" fill="#0d0c10" stroke="url(#hbTex)" stroke-width="12" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" letter-spacing="-0.012em">We're getting</text>
+        <text x="215" y="87.87" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="49" fill="#0d0c10" stroke="url(#hbTex)" stroke-width="12" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" letter-spacing="-0.012em">married</text>
+      </svg>
     </div>
-    <p class="hero-names">Kim Gyeongcheol <span class="hrt">♥</span> Hwang Dahee</p>
   </section>
 
   <!-- ══════ 2. 라벤더 봉투 + 초대글 ══════ -->
@@ -676,10 +664,8 @@
     </div>
   </section>
 
-  <!-- ══════ 4. TO. GYEONGCHEOL & TO. DAHEE 띠 + 사진 편지 ══════ -->
-  <div class="band" aria-label="TO. GYEONGCHEOL &amp; TO. DAHEE">
-    <span>TO.</span><span>GYEONGCHEOL</span><span>&amp;</span><span>TO.</span><span>DAHEE</span>
-  </div>
+  <!-- ══════ 4. 보라 체크 띠 + 사진 편지 ══════ -->
+  <div class="band" aria-hidden="true"></div>
 
   <!-- [사진 교체] 편지 배너 1 (흑백): img/banner_1.jpg  ·  포스트잇 문구는 그대로 교체 가능 -->
   <section class="letter-photo lp1 reveal">
@@ -692,9 +678,7 @@
     </div>
   </section>
 
-  <div class="band" aria-hidden="true">
-    <span>TO.</span><span>GYEONGCHEOL</span><span>&amp;</span><span>TO.</span><span>DAHEE</span>
-  </div>
+  <div class="band" aria-hidden="true"></div>
 
   <!-- [사진 교체] 편지 배너 2 (컬러): img/banner_2.jpg -->
   <section class="letter-photo lp2 reveal">
@@ -707,9 +691,7 @@
     </div>
   </section>
 
-  <div class="band" aria-hidden="true">
-    <span>TO.</span><span>GYEONGCHEOL</span><span>&amp;</span><span>TO.</span><span>DAHEE</span>
-  </div>
+  <div class="band" aria-hidden="true"></div>
 
   <!-- ══════ 5. SAVE THE DATE + 하트 달력 + 카운트다운 ══════ -->
   <section class="savethe reveal" id="savethe">
