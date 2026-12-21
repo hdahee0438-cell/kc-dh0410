@@ -40,6 +40,14 @@
     src:url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Regular.woff2") format("woff2");
     font-weight:400; font-style:normal; font-display:swap;
   }
+  /* Save the Date 하트 캘린더 — 온글잎 박다현체 400 (CDN) */
+  @font-face{
+    font-family:"Ownglyph_ParkDaHyun";
+    src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2") format("woff2");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
 
   :root{
     --bg:#242325;
@@ -230,11 +238,13 @@
   .postits .pi:nth-child(4n+4){transform:rotate(1.5deg)}
 
   /* ───────── 5. SAVE THE DATE ───────── */
+  #savethe{font-family:"Ownglyph_ParkDaHyun", "Noto Sans KR", sans-serif; font-weight:400}
+  #savethe *{font-family:"Ownglyph_ParkDaHyun", "Noto Sans KR", sans-serif; font-weight:400}
   .savethe{padding:72px 0 70px; text-align:center; overflow:hidden}
-  .std-title{margin:0; font-weight:800; font-size:27px; letter-spacing:.01em; color:var(--lav)}
+  .std-title{margin:0; font-weight:400; font-size:33px; line-height:50px; letter-spacing:.01em; color:var(--lav)}
   .std-date{
-    margin:10px 0 0; font-family:"Playfair Display", Georgia, serif; font-weight:700;
-    font-size:13.5px; letter-spacing:.16em; color:var(--txt);
+    margin:10px 0 0; font-weight:400;
+    font-size:17px; line-height:30px; letter-spacing:.14em; color:var(--txt);
   }
   .heart-wrap{position:relative; margin:26px 0 0 -6.5%; width:113%; aspect-ratio:430 / 470}
   .heart-frame{position:absolute; inset:0; width:100%; height:100%; display:block}
@@ -243,13 +253,13 @@
     width:54.5%; display:grid; grid-template-columns:repeat(7, 1fr); row-gap:2px;
   }
   .cal .dow{
-    font-weight:500; font-size:9.5px; letter-spacing:.14em; color:#B2909C;
-    padding-bottom:9px; line-height:1.4;
+    font-weight:400; font-size:12px; letter-spacing:.12em; color:#B2909C;
+    padding-bottom:7px; line-height:20px;
   }
   .cal .dow.sun{color:#B47C8A}
   .cal .d{
     height:36px; display:flex; align-items:center; justify-content:center;
-    font-family:"Playfair Display", Georgia, serif; font-weight:700; font-size:17.5px;
+    font-weight:400; font-size:20px;
     color:#46433E; line-height:1;
   }
   .cal .d.sun{color:#B47C8A}
@@ -264,17 +274,17 @@
     width:68px; height:76px; border-radius:10px; background:var(--card);
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
   }
-  .countdown .cd b{font-weight:800; font-size:25px; line-height:1; color:#242325; font-variant-numeric:tabular-nums}
+  .countdown .cd b{font-weight:400; font-size:30px; line-height:1; color:#242325; font-variant-numeric:tabular-nums; display:inline-block; min-width:2ch; text-align:center}
   .countdown .cd span{
-    font-family:"Playfair Display", Georgia, serif; font-weight:700; font-size:8.5px;
+    font-weight:400; font-size:11.5px;
     letter-spacing:.10em; color:#8A8296;
   }
-  .countdown i{font-style:normal; color:var(--lav); font-weight:800; font-size:20px; margin-top:-16px}
-  .cd-cap{margin:18px 0 0; font-size:14.5px; color:var(--txt)}
+  .countdown i{font-style:normal; color:var(--lav); font-weight:400; font-size:20px; margin-top:-16px}
+  .cd-cap{margin:18px 0 0; font-size:18px; line-height:32px; color:var(--txt)}
   .outline-btn{
     margin-top:15px; padding:10px 24px 11px; border-radius:999px;
     border:1px solid rgba(200,195,212,.6); background:transparent; color:var(--txt);
-    font-family:inherit; font-size:13.5px; cursor:pointer;
+    font-family:inherit; font-weight:400; font-size:16px; line-height:24px; cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
   .outline-btn:active{transform:scale(.98)}
